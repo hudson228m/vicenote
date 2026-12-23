@@ -1,0 +1,110 @@
+<!doctype html><meta charset="utf-8"><title>Vicenote: nuestros videojuegos</title>
+<meta name="claude:search" content="Lista compartida de videojuegos con las notas de tres amigos. Permite buscar, ordenar, añadir y editar juegos. Tabla con medallas.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--bg:#eef0f7;--fg:#181a2e;--card:#fff;--line:#dde0ee;--ac:#4f3fd1;--mut:#646880;--hd:#1d1a45;--gold:#f4bd3c;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10111c;--fg:#eceefa;--card:#1a1c2c;--line:#2d3046;--ac:#a398ff;--mut:#9a9eb8;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10111c;--fg:#eceefa;--card:#1a1c2c;--line:#2d3046;--ac:#a398ff;--mut:#9a9eb8;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 Figtree,system-ui,sans-serif}
+header{background:var(--hd);color:#fff;padding:36px 16px 70px}header>div,main{max-width:900px;margin:auto}
+h1{font:800 clamp(40px,9vw,68px)/1 "Bricolage Grotesque",system-ui,sans-serif;margin:0}header p{margin:8px 0 0;color:#c6c3ee}
+main{padding:0 12px 32px}#top{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-46px}
+#top div{background:var(--card);border-radius:14px;padding:14px;border-top:5px solid var(--gold);box-shadow:0 8px 20px #0002}#top div:nth-child(2){border-color:#aab4c4}#top div:nth-child(3){border-color:#c98550}
+#top b{display:block;font:800 28px "Bricolage Grotesque",sans-serif}#top span{overflow-wrap:anywhere}
+input,select,button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}.p{background:var(--ac);color:var(--card);border-color:var(--ac)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 10px}#q{flex:1;min-width:180px}#st{color:var(--mut);margin-top:12px}
+.w{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{color:var(--mut);font-size:13px;font-weight:600}td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center}tbody tr:hover{background:#7c6cf014}
+td:first-child{color:var(--mut)}td:nth-child(2),th:nth-child(2){text-align:left;font-weight:600}
+td:nth-child(6) span{display:inline-block;min-width:52px;padding:3px 8px;border-radius:8px;font-weight:600;color:#14152a}.hi{background:#8be0a4}.mid{background:#ffd978}.lo{background:#ffab9d}
+td button{padding:4px 10px;font-size:13px;background:transparent}
+.disc{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:7px;vertical-align:-1px;box-shadow:inset 0 0 0 2px #0002}.ORO{background:#e8b424}.PLATA{background:#b4bcc8}.BRONCE{background:#bd7a43}.DESCENSO{background:#d9493a}
+dialog{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:18px;width:min(440px,94vw);padding:22px}dialog::backdrop{background:#0a0920b0}
+h2{font:800 24px "Bricolage Grotesque",sans-serif;margin:0 0 16px}
+dialog label{display:grid;gap:5px;margin-bottom:16px;font-weight:600}dialog input{width:100%;min-width:0;background:var(--bg)}
+.gr{display:grid;grid-template-columns:44px 1fr 1fr;gap:8px;align-items:center;margin-bottom:16px}.gr span{font-size:13px;color:var(--mut)}
+.yr{position:relative;cursor:help}.yr:hover::after,.yr:focus::after{content:attr(data-full);position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);background:var(--hd);color:#fff;padding:5px 10px;border-radius:8px;font-size:13px;white-space:nowrap;box-shadow:0 6px 16px #0004;pointer-events:none;z-index:2}
+#vw{min-width:132px}table{table-layout:fixed;min-width:660px}td:nth-child(2){overflow-wrap:anywhere}th:nth-child(1){width:48px}th:nth-child(3),th:nth-child(4),th:nth-child(5){width:62px}th:nth-child(6){width:76px}th:nth-child(7){width:64px}th:nth-child(8){width:86px}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}legend{font-weight:600;margin-bottom:6px}
+dialog label.op{display:flex;align-items:center;margin:0;padding:6px 11px;border:1px solid var(--line);border-radius:99px;cursor:pointer}.op input{position:absolute;opacity:0;width:1px}.op:has(:checked){border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}.op:has(:focus-visible){outline:3px solid var(--ac)}
+footer{display:flex;gap:8px;justify-content:flex-end;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}#del{margin-right:auto;color:#d9493a}
+@media(max-width:560px){#top{grid-template-columns:1fr}td,th{padding:8px 4px;font-size:13px}}
+</style>
+<header><div><h1>Vice Note</h1><p id="cnt">Los juegos de Jaime, Jesús y Javi</p></div></header>
+<main><div id="top"></div><div id="st">Conectando…</div>
+<div class="bar"><input id="q" placeholder="Buscar juego"><select id="o"><option value="m">Mejor nota</option><option value="n">Nombre</option><option value="f">Más recientes</option></select><button id="vw">Ver pasados</button><button class="p" id="add" disabled>Añadir juego</button></div>
+<div class="w"><table><thead><tr><th>#<th>Juego<th>Jai<th>Jes<th>Jav<th id="hm">Media<th>Fecha<th></tr></thead><tbody id="tb"></tbody></table></div></main>
+<dialog id="dg"><form method="dialog" id="f"></form></dialog>
+<script>
+const BASE=[],K=['n','a','b','c','x','y','z','f','e'],$=i=>document.getElementById(i);
+const orig=Object.fromEntries(BASE.map(r=>[r[0],Object.fromEntries(K.map((k,i)=>[k,r[i+1]]))]));
+let extra={},db=null,V=false;
+const med=g=>{const v=[g.a,g.b,g.c].filter(n=>n>0);return v.length?v.reduce((s,n)=>s+n,0)/v.length:0};
+function draw(){
+ const all=Object.entries({...orig,...extra}).filter(([,g])=>!g.borrado).map(([id,g])=>({...g,id,m:med(g)}));
+ const rk=all.filter(g=>g.m>0).sort((p,q)=>q.m.toFixed(2)-p.m.toFixed(2)||String(q.f||'').localeCompare(String(p.f||'')));
+ all.forEach(g=>{g.r=1e9;g.e=''});
+ rk.forEach((g,i)=>{g.r=i+1;g.e=i<10?'ORO':i<20?'PLATA':i<30?'BRONCE':i>=Math.max(30,rk.length-10)?'DESCENSO':''});
+ $('cnt').textContent=all.length+' juegos puntuados por Jaime, Jesús y Javi';
+ $('top').replaceChildren(...[...all].sort((p,q)=>p.r-q.r).slice(0,3).map(g=>{const d=document.createElement('div'),b=document.createElement('b'),n=document.createElement('span');b.textContent=g.m.toFixed(2);n.textContent=g.r+'.º '+g.n;d.append(b,n);return d}));
+ const t=$('q').value.toLowerCase(),o=$('o').value;
+ const L=all.filter(g=>g.n.toLowerCase().includes(t)).sort((p,q)=>o=='n'?p.n.localeCompare(q.n):o=='f'?String(q.f).localeCompare(String(p.f)):p.r-q.r);
+ $('tb').replaceChildren(...L.map(g=>{const tr=document.createElement('tr');
+    for(const v of [g.m?g.r:'–',g.n,...(V?[g.x,g.y,g.z,(+g.x||0)+(+g.y||0)+(+g.z||0)].map(n=>+n||0):[g.a,g.b,g.c,g.m].map(n=>n>0?(+n).toFixed(2):'–')),g.f?g.f.slice(0,4):'–']){const td=document.createElement('td');td.textContent=v;tr.append(td)}
+  if(/^\d{4}-\d\d-\d\d$/.test(g.f)){const y=document.createElement('span'),full=g.f.split('-').reverse().join('/');y.className='yr';y.tabIndex=0;y.textContent=g.f.slice(0,4);y.dataset.full=full;y.setAttribute('aria-label',full);tr.cells[6].replaceChildren(y)}
+  if(g.e){const k=document.createElement('i');k.className='disc '+g.e;k.title=g.e[0]+g.e.slice(1).toLowerCase();k.setAttribute('aria-label',k.title);tr.cells[1].prepend(k)}
+  if(V||g.m){const c=tr.cells[5],p=document.createElement('span');p.textContent=c.textContent;p.className=V||g.m>=8?'hi':g.m>=6?'mid':'lo';c.replaceChildren(p)}
+  const td=document.createElement('td'),bt=document.createElement('button');bt.textContent='Editar';bt.disabled=!db;bt.onclick=()=>edit(g.id,g);td.append(bt);tr.append(td);return tr}));
+}
+function edit(id,g){
+ const f=$('f'),num=(k,max,step,l)=>`<input type="number" name="${k}" min="0" max="${max}" step="${step}" aria-label="${l}" placeholder="–">`;
+ f.innerHTML=`<h2>${id?'Editar juego':'Añadir juego'}</h2>
+ <label>Nombre del juego<input name="n" required placeholder="Ej.: Hollow Knight" autocomplete="off"></label>
+ <div class="gr"><span></span><span>Nota (0–10)</span><span>Veces pasado</span>${[['Jai','a','x'],['Jes','b','y'],['Jav','c','z']].map(([p,n,v])=>`<b>${p}</b>${num(n,10,'0.01','Nota de '+p)}${num(v,99,1,'Veces pasado por '+p)}`).join('')}</div>
+ <label>Fecha<input type="date" name="f"></label>
+ <footer>${id?'<button type="button" id="del">Borrar</button>':''}<button type="button" id="no">Cancelar</button><button class="p" id="ok">${id?'Guardar cambios':'Añadir juego'}</button></footer>`;
+ for(const k of K)if(k!='e')f.elements[k].value=['a','b','c'].includes(k)&&!g[k]?'':g[k]??'';
+ f.onsubmit=ev=>{ev.preventDefault();const v={};for(const k of K.filter(k=>k!='e')){const t=f.elements[k].value;v[k]='nfe'.includes(k)?t.trim():+t||0}if(v.n)save(id,v)};
+ $('no').onclick=()=>$('dg').close();
+ if(id){let sure;const d=$('del');d.onclick=()=>{if(sure)save(id,{...g,borrado:true,id:null,m:null,r:null});else{sure=true;d.textContent='¿Seguro? Borrar'}}}
+ $('dg').showModal();
+}
+const API='https://api.github.com/repos/hudson228m/vicenote/contents/juegos.json';
+const head=t=>({Authorization:'Bearer '+t,Accept:'application/vnd.github+json'});
+async function read(t){
+ const r=await fetch(API,{headers:head(t),cache:'no-store'});if(!r.ok)throw r.status;
+ const j=await r.json();
+ return{sha:j.sha,data:JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0))))};
+}
+const b64=t=>{let o='';for(const c of new TextEncoder().encode(t))o+=String.fromCharCode(c);return btoa(o)};
+let busy=false;
+async function save(id,v){
+ if(busy)return;
+ const t=localStorage.getItem('token')||(prompt('Pega el token del grupo')||'').trim();if(!t)return;
+ busy=true;id=id||'n'+Date.now();
+ try{
+  for(let i=0;;i++){
+   const{sha,data}=await read(t);
+   if(v.borrado)delete data[id];else data[id]=v;
+   const r=await fetch(API,{method:'PUT',headers:head(t),body:JSON.stringify({message:(v.borrado?'Borrar ':'Guardar ')+v.n,content:b64(JSON.stringify(data,null,1)),sha})});
+   if(r.ok){extra=data;break}
+   if(r.status!=409||i>1)throw r.status;
+  }
+  localStorage.setItem('token',t);$('dg').close();draw();$('st').textContent='Guardado';
+ }catch(e){if(e==401||e==403)localStorage.removeItem('token');alert('No se pudo guardar. Revisa el token y la conexión.')}
+ busy=false;
+}
+async function load(){
+ try{
+  const t=localStorage.getItem('token');let d;
+  if(t)try{d=(await read(t)).data}catch(e){}
+  if(!d){const r=await fetch('juegos.json?'+Date.now());if(!r.ok)throw 0;d=await r.json()}
+  extra=d;db=true;$('add').disabled=false;$('st').textContent='';draw();
+ }catch(e){$('st').textContent='No se pudo cargar la lista. Recarga la página.'}
+}
+$('vw').onclick=()=>{V=!V;$('vw').textContent=V?'Ver notas':'Ver pasados';$('hm').textContent=V?'Total':'Media';draw()};
+$('q').oninput=$('o').onchange=draw;$('add').onclick=()=>edit(null,{});draw();
+load();
+</script>
