@@ -32,7 +32,6 @@ dialog label.op{display:flex;align-items:center;margin:0;padding:6px 11px;border
 footer{display:flex;gap:8px;justify-content:flex-end;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}#del{margin-right:auto;color:#d9493a}
 @media(max-width:560px){#top{grid-template-columns:1fr}td,th{padding:8px 4px;font-size:13px}}
 .pt{display:inline-block;width:15px;height:15px;border-radius:50%;background:#e05243;vertical-align:-2px}.pt.si{background:#3fbf6f}
-.br{display:inline-flex!important;gap:3px;min-width:0!important;padding:0!important;vertical-align:middle}.br i{width:15px;height:10px;border-radius:3px;background:var(--line)}.br i.on{background:#3fbf6f}
 </style>
 <header><div><h1>Vice Note</h1><p id="cnt">Los juegos de Jaime, Jesús y Javi</p></div></header>
 <main><div id="top"></div><div id="st">Conectando…</div>
@@ -58,7 +57,7 @@ function draw(){
   if(/^\d{4}-\d\d-\d\d$/.test(g.f)){const y=document.createElement('span'),full=g.f.split('-').reverse().join('/');y.className='yr';y.tabIndex=0;y.textContent=g.f.slice(0,4);y.dataset.full=full;y.setAttribute('aria-label',full);tr.cells[6].replaceChildren(y)}
   if(g.e){const k=document.createElement('i');k.className='disc '+g.e;k.title=g.e[0]+g.e.slice(1).toLowerCase();k.setAttribute('aria-label',k.title);tr.cells[1].prepend(k)}
   if(V)[g.x,g.y,g.z].forEach((n,i)=>{const d=document.createElement('i'),t=+n>0?'Pasado':'No pasado';d.className='pt'+(+n>0?' si':'');d.title=t;d.setAttribute('role','img');d.setAttribute('aria-label',t);tr.cells[2+i].replaceChildren(d)});
-  if(V){const n=[g.x,g.y,g.z].filter(v=>+v>0).length,w=document.createElement('span');w.className='br';w.title=n+' de 3';w.setAttribute('role','img');w.setAttribute('aria-label',w.title);for(let i=0;i<3;i++){const q=document.createElement('i');if(i<n)q.className='on';w.append(q)}tr.cells[5].replaceChildren(w)}
+  if(V){const n=[g.x,g.y,g.z].filter(v=>+v>0).length,w=document.createElement('span');w.textContent=n+'/3';w.className=n==3?'hi':n?'mid':'lo';tr.cells[5].replaceChildren(w)}
   if(!V&&g.m){const c=tr.cells[5],p=document.createElement('span');p.textContent=c.textContent;p.className=V||g.m>=8?'hi':g.m>=6?'mid':'lo';c.replaceChildren(p)}
   const td=document.createElement('td'),bt=document.createElement('button');bt.textContent='Editar';bt.disabled=!db;bt.onclick=()=>edit(g.id,g);td.append(bt);tr.append(td);return tr}));
 }
