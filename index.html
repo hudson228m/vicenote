@@ -33,7 +33,7 @@ footer{display:flex;gap:8px;justify-content:flex-end;margin-top:22px;border-top:
 @media(max-width:560px){#top{grid-template-columns:1fr}td,th{padding:8px 4px;font-size:13px}}
 .pt{display:inline-block;width:15px;height:15px;border-radius:50%;background:#e05243;vertical-align:-2px}.pt.si{background:#3fbf6f}
 </style>
-<header><div><h1>Vice Note</h1><p id="cnt">Los juegos de Jaime, Jesús y Javi</p></div></header>
+<header><div><h1>Vice Note</h1><p id="cnt"></p></div></header>
 <main><div id="top"></div><div id="st">Conectando…</div>
 <div class="bar"><input id="q" placeholder="Buscar juego"><select id="o"><option value="m">Mejor nota</option><option value="n">Nombre</option><option value="f">Más recientes</option></select><button id="vw">Ver pasados</button><button class="p" id="add" disabled>Añadir juego</button></div>
 <div class="w"><table><thead><tr><th>#<th>Juego<th>Jai<th>Jes<th>Jav<th id="hm">Media<th>Fecha<th></tr></thead><tbody id="tb"></tbody></table></div></main>
@@ -48,7 +48,7 @@ function draw(){
  const rk=all.filter(g=>g.m>0).sort((p,q)=>q.m.toFixed(2)-p.m.toFixed(2)||String(q.f||'').localeCompare(String(p.f||'')));
  all.forEach(g=>{g.r=1e9;g.e=''});
  rk.forEach((g,i)=>{g.r=i+1;g.e=i<10?'ORO':i<20?'PLATA':i<30?'BRONCE':i>=Math.max(30,rk.length-10)?'DESCENSO':''});
- $('cnt').textContent=all.length+' juegos puntuados por Jaime, Jesús y Javi';
+ $('cnt').textContent=all.length+' juegos';
  $('top').replaceChildren(...[...all].sort((p,q)=>p.r-q.r).slice(0,3).map(g=>{const d=document.createElement('div'),b=document.createElement('b'),n=document.createElement('span');b.textContent=g.m.toFixed(2);n.textContent=g.r+'.º '+g.n;d.append(b,n);return d}));
  const t=$('q').value.toLowerCase(),o=$('o').value;
  const L=all.filter(g=>g.n.toLowerCase().includes(t)).sort((p,q)=>o=='n'?p.n.localeCompare(q.n):o=='f'?String(q.f).localeCompare(String(p.f)):p.r-q.r);
