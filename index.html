@@ -52,7 +52,7 @@ function draw(){
  const t=$('q').value.toLowerCase(),o=$('o').value;
  const L=all.filter(g=>g.n.toLowerCase().includes(t)).sort((p,q)=>o=='n'?p.n.localeCompare(q.n):o=='f'?String(q.f).localeCompare(String(p.f)):p.r-q.r);
  $('tb').replaceChildren(...L.map(g=>{const tr=document.createElement('tr');
-    for(const v of [g.m?g.r:'–',g.n,...(V?[g.x,g.y,g.z,(+g.x||0)+(+g.y||0)+(+g.z||0)].map(n=>+n||0):[g.a,g.b,g.c,g.m].map(n=>n>0?(+n).toFixed(2):'–')),g.f?g.f.slice(0,4):'–']){const td=document.createElement('td');td.textContent=v;tr.append(td)}
+    for(const v of [g.m?g.r:'–',g.n,...(V?[g.x,g.y,g.z].map(n=>+n>0?1:0).concat([g.x,g.y,g.z].filter(n=>+n>0).length):[g.a,g.b,g.c,g.m].map(n=>n>0?(+n).toFixed(2):'–')),g.f?g.f.slice(0,4):'–']){const td=document.createElement('td');td.textContent=v;tr.append(td)}
   if(/^\d{4}-\d\d-\d\d$/.test(g.f)){const y=document.createElement('span'),full=g.f.split('-').reverse().join('/');y.className='yr';y.tabIndex=0;y.textContent=g.f.slice(0,4);y.dataset.full=full;y.setAttribute('aria-label',full);tr.cells[6].replaceChildren(y)}
   if(g.e){const k=document.createElement('i');k.className='disc '+g.e;k.title=g.e[0]+g.e.slice(1).toLowerCase();k.setAttribute('aria-label',k.title);tr.cells[1].prepend(k)}
   if(V||g.m){const c=tr.cells[5],p=document.createElement('span');p.textContent=c.textContent;p.className=V||g.m>=8?'hi':g.m>=6?'mid':'lo';c.replaceChildren(p)}
