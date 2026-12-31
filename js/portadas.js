@@ -46,7 +46,7 @@ export async function buscarOpciones(nombre) {
   const exacta = x => palabras(x.t).join() === palabras(nombre).join();
   return Object.values((await r.json()).query?.pages || {})
     .sort((x, y) => x.index - y.index)
-    .filter(x => x.thumbnail && /game|shooter/i.test(x.description || '') && !/series|franchise/i.test(x.description))
+    .filter(x => x.thumbnail && /game|shooter/i.test(x.description || '') && !/series|franchise|award|character|music|soundtrack|genre|company|developer|publisher|element|ceremon/i.test(x.description))
     .map(x => ({ t: x.title, u: x.thumbnail.source.split('?')[0], segura: seParecen(nombre, x.title) }))
     .sort((x, y) => exacta(y) - exacta(x) || y.segura - x.segura)
     .slice(0, 4);
