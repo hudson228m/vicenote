@@ -51,6 +51,7 @@ export async function sugerir(texto, signal) {
     const textos = Object.values(e.descriptions || {}).map(d => d.value).join(' ');
     if (!nombre || !(seguros.has(e.id) || ES_JUEGO.test(textos))) return [];
     if (/personaje|character|saga|serie de|series|franquicia|franchise|desarrollador|developer|empresa|company/i.test(textos)) return [];
+    if (/soundtrack|banda sonora|(deluxe|collector's|gold|ultimate|limited) edition/i.test(nombre)) return [];
     return [{
       id: e.id, nombre, en: en || nombre, anio: (/\b(19|20)\d\d\b/.exec(textos) || [''])[0],
       articulo: e.sitelinks?.enwiki?.title || '', fama: Object.keys(e.sitelinks || {}).length,
