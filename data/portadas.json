@@ -1,12 +1,12 @@
 {
  "1": {
   "n": "Half Life 2",
-  "t": "Half Life 2",
+  "t": "Half-Life 2",
   "u": "https://upload.wikimedia.org/wikipedia/en/2/25/Half-Life_2_cover.jpg"
  },
  "2": {
   "n": "StarCraft",
-  "t": "StarCraft",
+  "t": "StarCraft (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/9/93/StarCraft_box_art.jpg"
  },
  "3": {
@@ -16,7 +16,7 @@
  },
  "4": {
   "n": "Half Life",
-  "t": "Half Life",
+  "t": "Half-Life (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/f/fa/Half-Life_Cover_Art.jpg"
  },
  "5": {
@@ -26,7 +26,7 @@
  },
  "6": {
   "n": "Far Cry",
-  "t": "Far Cry",
+  "t": "Far Cry (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/a/a5/Far_Cry_1_boxshot.jpg"
  },
  "7": {
@@ -71,7 +71,7 @@
  },
  "15": {
   "n": "Max Payne 2",
-  "t": "Max Payne 2",
+  "t": "Max Payne 2: The Fall of Max Payne",
   "u": "https://upload.wikimedia.org/wikipedia/en/2/21/Max_Payne_2.jpg"
  },
  "16": {
@@ -141,7 +141,7 @@
  },
  "29": {
   "n": "Metal Gear Solid",
-  "t": "Metal Gear Solid (1998 video game)",
+  "t": "Metal Gear Solid (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/3/33/Metal_Gear_Solid_cover_art.png"
  },
  "30": {
@@ -496,7 +496,7 @@
  },
  "100": {
   "n": "Fahrenheit",
-  "t": "Fahrenheit (2005 video game)",
+  "t": "Indigo Prophecy",
   "u": "https://upload.wikimedia.org/wikipedia/en/0/0f/Indigo_Prophecy_cover_art.jpg"
  },
  "101": {
@@ -556,7 +556,7 @@
  },
  "112": {
   "n": "Icewind Dale 2",
-  "t": "Icewind Dale 2",
+  "t": "Icewind Dale II",
   "u": "https://upload.wikimedia.org/wikipedia/en/c/cd/Icewind_dale_II_box_shot_211.jpg"
  },
  "113": {
@@ -766,7 +766,7 @@
  },
  "154": {
   "n": "Praetorians",
-  "t": "Praetorians",
+  "t": "Praetorians (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/1/1c/Praetorians_Coverart.png"
  },
  "155": {
@@ -791,7 +791,7 @@
  },
  "159": {
   "n": "Tomb Raider Chronicles",
-  "t": "Tomb Raider Chronicles",
+  "t": "Tomb Raider: Chronicles",
   "u": "https://upload.wikimedia.org/wikipedia/en/3/3f/Tomb_Raider_-_Chronicles.png"
  },
  "160": {
@@ -920,12 +920,12 @@
  },
  "192": {
   "n": "Bioshock 2",
-  "t": "Bioshock 2",
+  "t": "BioShock 2",
   "u": "https://upload.wikimedia.org/wikipedia/en/8/8c/Bioshock2_cover.png"
  },
  "193": {
   "n": "Metro 2033",
-  "t": "Metro 2033",
+  "t": "Metro 2033 (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/0/07/Metro_2033_Game_Cover.jpg"
  },
  "196": {
@@ -950,7 +950,7 @@
  },
  "203": {
   "n": "Alien Breed",
-  "t": "Alien Breed: Impact",
+  "t": "Alien Breed Evolution",
   "u": "https://upload.wikimedia.org/wikipedia/en/c/c4/Alien_Breed_Evolution_Cover.jpg"
  },
  "204": {
@@ -965,7 +965,7 @@
  },
  "206": {
   "n": "Singularity",
-  "t": "Singularity",
+  "t": "Singularity (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/e/e4/Singularity_cover.jpg"
  },
  "207": {
@@ -980,7 +980,7 @@
  },
  "209": {
   "n": "Starcraft II: Wings of Liberty",
-  "t": "Starcraft II: Wings of Liberty",
+  "t": "StarCraft II: Wings of Liberty",
   "u": "https://upload.wikimedia.org/wikipedia/en/2/20/StarCraft_II_-_Box_Art.jpg"
  },
  "211": {
@@ -1025,7 +1025,7 @@
  },
  "221": {
   "n": "Deathspank",
-  "t": "Deathspank",
+  "t": "DeathSpank",
   "u": "https://upload.wikimedia.org/wikipedia/en/c/c3/DeathSpank.jpg"
  },
  "222": {
@@ -1194,7 +1194,7 @@
  },
  "261": {
   "n": "Assassins's Creed: Revelations",
-  "t": "Assassin's Creed: Revelations",
+  "t": "Assassin's Creed Revelations",
   "u": "https://upload.wikimedia.org/wikipedia/en/d/d9/Assassins_Creed_Revelations_Cover.jpg"
  },
  "262": {
@@ -1214,7 +1214,7 @@
  },
  "265": {
   "n": "Deadlight",
-  "t": "Deadlight",
+  "t": "Deadlight (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/b/ba/DeadlightBox.jpg"
  },
  "266": {
@@ -1244,12 +1244,12 @@
  },
  "271": {
   "n": "Starcraft II: Heart of the Swarm",
-  "t": "Starcraft II: Heart of the Swarm",
+  "t": "StarCraft II: Heart of the Swarm",
   "u": "https://upload.wikimedia.org/wikipedia/en/b/b8/SC2_Heart_of_the_Swarm_cover.jpg"
  },
  "272": {
   "n": "Hitman Absolution",
-  "t": "Hitman Absolution",
+  "t": "Hitman: Absolution",
   "u": "https://upload.wikimedia.org/wikipedia/en/b/bc/HitmanAbsolutionPackArt.jpg"
  },
  "273": {
@@ -1274,7 +1274,7 @@
  },
  "278": {
   "n": "Resident Evil Revelations",
-  "t": "Resident Evil Revelations",
+  "t": "Resident Evil: Revelations",
   "u": "https://upload.wikimedia.org/wikipedia/en/f/f9/Resident_evil_rev._2012_Capcom.png"
  },
  "279": {
@@ -1319,7 +1319,7 @@
  },
  "n1798060612637": {
   "n": "Starcraft II: Legacy of the Void",
-  "t": "Starcraft II: Legacy of the Void",
+  "t": "StarCraft II: Legacy of the Void",
   "u": "https://upload.wikimedia.org/wikipedia/en/7/77/StarCraft_II_-_Legacy_of_the_Void_cover.jpg"
  },
  "n1798061086391": {
@@ -1328,7 +1328,7 @@
  },
  "n1798061192596": {
   "n": "Cairn",
-  "t": "Cairn",
+  "t": "Cairn (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/3/3d/Cairn_cover_art.jpg"
  },
  "n1798061335579": {
@@ -1373,7 +1373,7 @@
  },
  "n1798061896517": {
   "n": "Hades",
-  "t": "Hades",
+  "t": "Hades (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/c/cc/Hades_cover_art.jpg"
  },
  "s1": {
@@ -1383,7 +1383,7 @@
  },
  "s2": {
   "n": "Black Mesa",
-  "t": "Black Mesa",
+  "t": "Black Mesa (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/c/c3/Black_Mesa_release_cover.jpg"
  },
  "s3": {
@@ -1523,7 +1523,7 @@
  },
  "s30": {
   "n": "Blasphemous",
-  "t": "Blasphemous",
+  "t": "Blasphemous (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/c/cd/Blasphemous_%28video_game%29.jpg"
  },
  "s31": {
@@ -1563,7 +1563,7 @@
  },
  "s38": {
   "n": "Dredge",
-  "t": "Dredge",
+  "t": "Dredge (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/1/15/Dredge_Cover_Art.jpg"
  },
  "s39": {
@@ -1583,7 +1583,7 @@
  },
  "s42": {
   "n": "Grounded",
-  "t": "Grounded",
+  "t": "Grounded (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/a/ab/Grounded_game_cover_art.jpg"
  },
  "s43": {
@@ -1593,7 +1593,7 @@
  },
  "s44": {
   "n": "Inside",
-  "t": "Inside",
+  "t": "Inside (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/5/50/INSIDE_Xbox_One_cover_art.png"
  },
  "s45": {
@@ -1633,7 +1633,7 @@
  },
  "s52": {
   "n": "No Rest for the Wicked",
-  "t": "No Rest for the Wicked",
+  "t": "No Rest for the Wicked (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/7/71/No_Rest_for_the_Wicked_cover_art.jpg"
  },
  "s53": {
@@ -1658,7 +1658,7 @@
  },
  "s57": {
   "n": "Potion Craft: Alchemist Simulator",
-  "t": "Potion Craft: Alchemist Simulator",
+  "t": "Potion Craft",
   "u": "https://upload.wikimedia.org/wikipedia/en/9/92/Potion_Craft_Cover.jpg"
  },
  "s58": {
@@ -1693,12 +1693,12 @@
  },
  "s64": {
   "n": "Shovel Knight: Treasure Trove",
-  "t": "Shovel Knight: Treasure Trove",
+  "t": "Shovel Knight",
   "u": "https://upload.wikimedia.org/wikipedia/en/c/c8/Shovel_knight_cover.jpg"
  },
  "s65": {
   "n": "SOMA",
-  "t": "SOMA",
+  "t": "Soma (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/2/21/Soma_Game_Art.png"
  },
  "s66": {
@@ -1708,7 +1708,7 @@
  },
  "s67": {
   "n": "Strider",
-  "t": "Strider",
+  "t": "Strider (2014 video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/e/e6/Strider_2014_box_art.jpg"
  },
  "s68": {
@@ -1778,7 +1778,7 @@
  },
  "s81": {
   "n": "Mortal Kombat Komplete Edition",
-  "t": "Mortal Kombat Komplete Edition",
+  "t": "Mortal Kombat (2011 video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/1/1f/Mortal_Kombat_box_art.png"
  },
  "s82": {
@@ -1788,7 +1788,7 @@
  },
  "s83": {
   "n": "Sifu",
-  "t": "Sifu",
+  "t": "Sifu (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/e/e3/Sifu_cover_art.jpg"
  },
  "s84": {
@@ -1823,7 +1823,7 @@
  },
  "s90": {
   "n": "Stellaris",
-  "t": "Stellaris",
+  "t": "Stellaris (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/b/bd/Stellaris_cover.png"
  },
  "s91": {
@@ -1843,7 +1843,7 @@
  },
  "s94": {
   "n": "Warhammer 40,000: Rogue Trader",
-  "t": "Warhammer 40,000: Rogue Trader",
+  "t": "Warhammer 40,000: Rogue Trader (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/1/1c/Warhammer_40%2C000_Rogue_Trader_cover_art.jpg"
  },
  "s95": {
@@ -1863,7 +1863,7 @@
  },
  "s98": {
   "n": "Plants vs. Zombies",
-  "t": "Plants vs. Zombies",
+  "t": "Plants vs. Zombies (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/9/9c/PlantsvsZombiesCoverArt.jpg"
  },
  "s99": {
@@ -1968,7 +1968,7 @@
  },
  "s119": {
   "n": "Warhammer 40,000: Chaos Gate - Daemonhunters",
-  "t": "Warhammer 40,000: Chaos Gate - Daemonhunters",
+  "t": "Warhammer 40,000: Chaos Gate – Daemonhunters",
   "u": "https://upload.wikimedia.org/wikipedia/en/c/ca/Warhammer_40%2C000_Chaos_Gates_Daemonhunters_cover.jpg"
  },
  "s120": {
@@ -1988,7 +1988,7 @@
  },
  "s123": {
   "n": "Conscript",
-  "t": "Conscript",
+  "t": "Conscript (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/0/09/Conscript.jpg"
  },
  "s124": {
@@ -2008,12 +2008,12 @@
  },
  "s127": {
   "n": "DiRT Rally",
-  "t": "DiRT Rally",
+  "t": "Dirt Rally",
   "u": "https://upload.wikimedia.org/wikipedia/en/0/05/Dirt_rally_cover_art.jpg"
  },
  "s128": {
   "n": "Divinity: Original Sin 2",
-  "t": "Divinity: Original Sin 2",
+  "t": "Divinity: Original Sin II",
   "u": "https://upload.wikimedia.org/wikipedia/en/4/48/Divinity_Original_Sin_2_cover_art.jpg"
  },
  "s129": {
@@ -2023,7 +2023,7 @@
  },
  "s130": {
   "n": "Full Throttle Remastered",
-  "t": "Full Throttle Remastered",
+  "t": "Full Throttle (1995 video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/c/c2/Full_Throttle_artwork.jpg"
  },
  "s131": {
@@ -2033,7 +2033,7 @@
  },
  "s132": {
   "n": "Gloomhaven",
-  "t": "Gloomhaven",
+  "t": "Gloomhaven (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/8/80/Gloomhaven_video_game_cover.jpg"
  },
  "s133": {
@@ -2058,7 +2058,7 @@
  },
  "s137": {
   "n": "Hitman World of Assassination",
-  "t": "Hitman World of Assassination",
+  "t": "Hitman 3",
   "u": "https://upload.wikimedia.org/wikipedia/en/4/4b/Hitman_3_Packart.jpg"
  },
  "s138": {
@@ -2073,7 +2073,7 @@
  },
  "s140": {
   "n": "Katana ZERO",
-  "t": "Katana ZERO",
+  "t": "Katana Zero",
   "u": "https://upload.wikimedia.org/wikipedia/en/d/da/Katana_Zero_cover.png"
  },
  "s141": {
@@ -2158,7 +2158,7 @@
  },
  "s157": {
   "n": "Resident Evil Resistance",
-  "t": "Resident Evil Resistance",
+  "t": "Resident Evil: Resistance",
   "u": "https://upload.wikimedia.org/wikipedia/en/0/00/Resident_Evil_Resistance.jpg"
  },
  "s158": {
@@ -2207,12 +2207,12 @@
  },
  "s167": {
   "n": "Syberia",
-  "t": "Syberia",
+  "t": "Syberia (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/c/c8/Syberia_Coverart.png"
  },
  "s168": {
   "n": "Syberia 2",
-  "t": "Syberia 2",
+  "t": "Syberia II",
   "u": "https://upload.wikimedia.org/wikipedia/en/0/0d/Syberia2.jpg"
  },
  "s169": {
@@ -2272,7 +2272,7 @@
  },
  "s180": {
   "n": "Tyranny",
-  "t": "Tyranny",
+  "t": "Tyranny (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/a/a5/Tyranny_cover_art.png"
  },
  "s181": {
@@ -2297,7 +2297,7 @@
  },
  "s185": {
   "n": "while True: learn()",
-  "t": "while True: learn()",
+  "t": "While True: learn()",
   "u": "https://upload.wikimedia.org/wikipedia/en/4/4b/Whiletruelearntitlecard.jpg"
  },
  "s186": {
@@ -2312,12 +2312,12 @@
  },
  "n1798369300463": {
   "n": "Alan Wake II",
-  "t": "Alan Wake II",
+  "t": "Alan Wake 2",
   "u": "https://upload.wikimedia.org/wikipedia/en/e/ed/Alan_Wake_2_box_art.jpg"
  },
  "n1798654955983": {
   "n": "Prey (2017)",
-  "t": "Prey (2017)",
+  "t": "Prey (2017 video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/2/29/Prey_cover_art.jpg"
  },
  "n1798655367960": {
@@ -2327,7 +2327,7 @@
  },
  "n1798655489072": {
   "n": "Spiderman",
-  "t": "Spider-Man (2018 video game)",
+  "t": "Marvel's Spider-Man (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/e/e1/Spider-Man_PS4_cover.jpg"
  },
  "n1798655655277": {
@@ -2367,7 +2367,7 @@
  },
  "n1798656634951": {
   "n": "Silent Hill F",
-  "t": "Silent Hill F",
+  "t": "Silent Hill f",
   "u": "https://upload.wikimedia.org/wikipedia/en/7/7b/Silent_Hill_f_cover_art.png"
  },
  "n1798656821137": {
@@ -2387,7 +2387,7 @@
  },
  "n1798656997882": {
   "n": "Warhammer 40K: Space Marine 2",
-  "t": "Warhammer 40,000: Space Marine II",
+  "t": "Warhammer 40,000: Space Marine 2",
   "u": "https://upload.wikimedia.org/wikipedia/en/4/42/Warhammer_40%2C000_Space_Marine_2_cover_art.jpg"
  },
  "n1798657056204": {
@@ -2397,7 +2397,7 @@
  },
  "n1798657185083": {
   "n": "Vampyr",
-  "t": "Vampyr",
+  "t": "Vampyr (video game)",
   "u": "https://upload.wikimedia.org/wikipedia/en/b/b3/Vampyr_cover.jpg"
  },
  "n1798657319118": {
