@@ -39,6 +39,8 @@ const juegoDe = new WeakMap();
 function ponerImagen(marco, p) {
   const img = el('img', { alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
   img.addEventListener('error', () => img.remove());
+  // Las apaisadas (cabeceras de Steam, sobre todo) se ven enteras en vez de recortadas.
+  img.addEventListener('load', () => { if (img.naturalWidth > img.naturalHeight) img.classList.add('apaisada'); });
   img.src = p.u;
   marco.append(img);
 }
