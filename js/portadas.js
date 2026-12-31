@@ -1,7 +1,7 @@
 import { almacen } from './datos.js';
 import { normalizar } from './ranking.js';
 
-// data/portadas.json: { id: { n: nombre revisado, t: artículo, u: imagen } } o { n, u: null } si no hay carátula.
+// data/portadas.json: { id: { n: nombre revisado, t: artículo o s: id de Steam, u: imagen } } o { n, u: null } si no hay carátula.
 let mapa = {};
 const CACHE = 'portadas-v1';
 let cache = {};
@@ -38,7 +38,7 @@ async function buscar(g) {
   if (!r.ok) throw new Error('Wikipedia respondió ' + r.status);
   const paginas = Object.values((await r.json()).query?.pages || {}).sort((x, y) => x.index - y.index);
   const h = paginas.find(x => x.thumbnail && /game/i.test(x.description || '') && seParecen(g.n, x.title));
-  return h ? { t: h.title, u: h.thumbnail.source } : null;
+  return h ? { t: h.title, u: h.thumbnail.source.split('?')[0] } : null;
 }
 
 // De una en una, para no saturar Wikipedia al bajar por la lista.

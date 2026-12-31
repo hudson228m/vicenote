@@ -43,4 +43,4 @@ Hace falta un token de GitHub de acceso limitado (*fine-grained*), solo para est
 
 ## Carátulas
 
-Se enlazan desde Wikipedia y no se copian al repositorio. Los derechos son de sus editoras.
+Se enlazan desde Wikipedia y Steam, y no se copian al repositorio. Los derechos son de sus editoras.

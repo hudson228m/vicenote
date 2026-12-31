@@ -32,7 +32,7 @@ export async function generar(datos, titulos) {
   const portadas = {}, faltan = [];
   for (const [id, lista] of Object.entries(candidatos)) {
     const p = lista.map(t => paginas[t]).find(x => x?.thumbnail && ES_JUEGO.test(x.description || ''));
-    if (p) portadas[id] = { n: datos[id].n, t: p.title, u: p.thumbnail.source };
+    if (p) portadas[id] = { n: datos[id].n, t: p.title, u: p.thumbnail.source.split('?')[0] };
     else { portadas[id] = { n: datos[id].n, u: null }; faltan.push(datos[id].n); }
   }
   return { portadas, faltan, paginas };
@@ -44,8 +44,8 @@ if (typeof process !== 'undefined' && process.argv?.[1]?.endsWith('portadas.mjs'
   const destino = new URL('../data/portadas.json', import.meta.url);
   const antes = await leer('../data/portadas.json').catch(() => ({}));
   const { portadas, faltan } = await generar(await leer('../juegos.json'), await leer('titulos.json'));
-  // Las carátulas puestas a mano (sin artículo de Wikipedia) no se pierden.
-  for (const [id, p] of Object.entries(antes)) if (portadas[id] && !portadas[id].u && p.u && p.n === portadas[id].n) portadas[id] = p;
+  // Las carátulas elegidas a mano en Steam (las que llevan «s») no se pisan.
+  for (const [id, p] of Object.entries(antes)) if (portadas[id] && p.s) portadas[id] = { ...p, n: portadas[id].n };
   await writeFile(destino, JSON.stringify(portadas, null, 1) + '\n');
   console.log(`${Object.values(portadas).filter(p => p.u).length} carátulas. Sin artículo: ${faltan.join(', ')}`);
 }
