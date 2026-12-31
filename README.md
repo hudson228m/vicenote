@@ -9,6 +9,7 @@ Los videojuegos de Jai, Jes y Jav: notas, veces que los ha terminado cada uno y 
 - Busca sin distinguir tildes ni apóstrofos. Filtra por medalla, década o juegos sin nota.
 - Ordena por media, por la nota de cada persona o por mayor desacuerdo.
 - Cada juego tiene su enlace (`#juego=ID`) para compartirlo.
+- Al añadir un juego busca su carátula en Wikipedia y la guarda con él. Si no acierta, se elige otra ahí mismo.
 - Añade, edita y borra juegos desde la web con el token del grupo.
 
 ## Cómo está organizado
@@ -23,7 +24,7 @@ Los videojuegos de Jai, Jes y Jav: notas, veces que los ha terminado cada uno y 
 | `js/portadas.js` | Carátulas y búsqueda en Wikipedia de los juegos nuevos. |
 | `js/app.js` | Interfaz. |
 
-En `juegos.json`, `n` es el nombre, `a`/`b`/`c` las notas de Jai, Jes y Jav (0 = sin nota), `x`/`y`/`z` las veces que lo ha pasado cada uno y `f` la fecha.
+En `juegos.json`, `n` es el nombre, `a`/`b`/`c` las notas de Jai, Jes y Jav (0 = sin nota), `x`/`y`/`z` las veces que lo ha pasado cada uno y `f` la fecha. Los juegos con carátula elegida en el editor llevan además `p` (imagen; vacío = sin carátula) y `w` (artículo de Wikipedia).
 
 ## Uso en local
 
@@ -35,7 +36,7 @@ npm test          # Node 22 o posterior
 npm run portadas  # vuelve a generar data/portadas.json
 ```
 
-Si una carátula no es la correcta, escribe el título exacto del artículo de la Wikipedia inglesa en `scripts/titulos.json` y ejecuta `npm run portadas`.
+Si una carátula no es la correcta, cámbiala desde *Editar*. Para cambiar la lista revisada, escribe el título exacto del artículo de la Wikipedia inglesa en `scripts/titulos.json` y ejecuta `npm run portadas`.
 
 ## Guardar cambios
 

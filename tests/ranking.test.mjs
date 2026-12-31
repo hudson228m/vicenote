@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { clasificar, desacuerdo, filtrar, media, normalizar, ordenar, resumenPersona } from '../js/ranking.js';
-import { seParecen } from '../js/portadas.js';
+import { portada, seParecen } from '../js/portadas.js';
 
 const leer = f => JSON.parse(readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
 const juego = (n, a, b = 0, c = 0, f = '') => ({ n, a, b, c, x: 0, y: 0, z: 0, f });
@@ -57,6 +57,17 @@ test('resumen por persona', () => {
 test('una carátula de otro juego no se da por buena', () => {
   assert.ok(seParecen('Hollow Knight', 'Hollow Knight'));
   assert.ok(!seParecen('Until We Die', 'Dead Rising 2'));
+  assert.ok(!seParecen('Hades', 'Hades II'));
+  assert.ok(!seParecen('The Last of Us 2', 'The Last of Us'));
+  assert.ok(seParecen('Diablo 4', 'Diablo IV'));
+  assert.ok(seParecen('Warhammer 40K: Space Marine 2', 'Warhammer 40,000: Space Marine 2'));
+});
+
+test('la carátula guardada con el juego manda', () => {
+  assert.equal(portada({ id: 'z', n: 'X', p: 'https://a/b.jpg', w: 'X' }).u, 'https://a/b.jpg');
+  assert.equal(portada({ id: 'z', n: 'X', p: '' }), null);
+  assert.equal(portada({ id: 'z', n: 'X', p: 'javascript:1' }), null);
+  assert.equal(portada({ id: 'z', n: 'X' }), undefined);
 });
 
 test('juegos.json y data/portadas.json están sanos', () => {

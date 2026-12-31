@@ -1,7 +1,7 @@
 import { PERSONAS, MEDALLAS } from './config.js';
 import { almacen, cargar, guardar } from './datos.js';
 import { anio, clasificar, filtrar, ordenar, resumenPersona } from './ranking.js';
-import { cargarPortadas, portada, resolver } from './portadas.js';
+import { buscarOpciones, cargarPortadas, portada, resolver } from './portadas.js';
 
 const $ = id => document.getElementById(id);
 
@@ -180,15 +180,71 @@ function abrirDesdeEnlace() {
 
 /* ---------- Editor ---------- */
 
+/**
+ * Selector de carátula del editor. Busca al escribir el nombre y elige sola la que coincide;
+ * si el juego ya tenía una, la respeta hasta que alguien pulse otra.
+ */
+function selectorPortada(g, campoNombre) {
+  const actual = g.n ? portada({ ...g, id: g.id }) || null : null;
+  let elegida = actual, tocada = false, turno = 0, temporizador, enCurso = Promise.resolve();
+  const aviso = el('p', { clase: 'selector-aviso', role: 'status' });
+  const caja = el('div', { clase: 'selector-opciones' });
+
+  function pintar(opciones) {
+    const lista = [actual, ...opciones].filter((o, i, l) => o && l.findIndex(x => x?.u === o.u) === i);
+    const opcion = (o, contenido, etiqueta) => {
+      const r = el('input', { type: 'radio', name: 'portada', 'aria-label': etiqueta });
+      r.checked = (elegida?.u || '') === (o?.u || '');
+      r.addEventListener('change', () => { elegida = o; tocada = true; });
+      return el('label', { title: etiqueta }, r, contenido);
+    };
+    caja.replaceChildren(...lista.map(o => opcion(o, el('img', { src: o.u, alt: '', referrerpolicy: 'no-referrer' }), o.t || 'Carátula actual')),
+      lista.length ? opcion(null, el('span', {}, 'Sin carátula'), 'Sin carátula') : '');
+  }
+  async function buscar() {
+    const n = campoNombre.value.trim(), mio = ++turno;
+    if (n.length < 2) { aviso.textContent = 'Escribe el nombre y se buscará sola.'; if (!actual) { elegida = null; pintar([]); } return; }
+    aviso.textContent = 'Buscando…';
+    let opciones = [], fallo = false;
+    try { opciones = await buscarOpciones(n); } catch { fallo = true; }
+    if (mio !== turno) return;
+    if (!tocada && !actual) elegida = opciones.find(o => o.segura) || null;
+    // Tras cambiar el nombre, lo elegido a mano puede no estar entre las opciones nuevas.
+    pintar(elegida && elegida !== actual ? [elegida, ...opciones] : opciones);
+    aviso.textContent = fallo ? 'No se pudo buscar. Puedes guardar igualmente.'
+      : elegida ? (opciones.length > 1 ? 'Si no es la correcta, elige otra.' : '')
+        : opciones.length ? 'Ninguna coincide del todo. Elige una si es la correcta.' : 'No hay carátula para este nombre.';
+  }
+  campoNombre.addEventListener('input', () => {
+    clearTimeout(temporizador);
+    enCurso = new Promise(res => { temporizador = setTimeout(() => buscar().then(res), 450); });
+  });
+  pintar([]);
+  enCurso = buscar();
+  return {
+    nodo: el('fieldset', { clase: 'selector' }, el('legend', {}, 'Carátula'), caja, aviso),
+    /** Campos que hay que guardar con el juego. Espera a la búsqueda, pero no más de cinco segundos. */
+    async campos(nombre) {
+      await Promise.race([enCurso, new Promise(res => { setTimeout(res, 5000); })]);
+      if (elegida && (tocada || elegida !== actual || nombre !== g.n)) return { p: elegida.u, ...(elegida.t ? { w: elegida.t } : {}) };
+      if (!elegida && tocada) return { p: '' };
+      return typeof g.p === 'string' ? { p: g.p, ...(g.w ? { w: g.w } : {}) } : {};
+    },
+  };
+}
+
 function editar(id) {
-  const g = id ? datos[id] : {};
+  const g = id ? { ...datos[id], id } : {};
   const numero = (k, max, step, etiqueta, valor) => el('input', { type: 'number', name: k, min: 0, max, step, inputmode: step === 1 ? 'numeric' : 'decimal', placeholder: '–', 'aria-label': etiqueta, value: valor || undefined });
   const error = el('p', { clase: 'error', role: 'alert' });
   const enviar = el('button', { clase: 'boton boton-tinta' }, id ? 'Guardar cambios' : 'Añadir juego');
   const borrar = id && el('button', { type: 'button', clase: 'boton boton-peligro' }, 'Borrar');
+  const nombre = el('input', { name: 'n', required: true, autocomplete: 'off', placeholder: 'Ej.: Hollow Knight', value: g.n });
+  const selector = selectorPortada(g, nombre);
   const form = el('form', {},
     el('h2', { id: 'editor-titulo' }, id ? 'Editar juego' : 'Añadir juego'),
-    el('label', { clase: 'campo' }, el('span', {}, 'Nombre del juego'), el('input', { name: 'n', required: true, autocomplete: 'off', placeholder: 'Ej.: Hollow Knight', value: g.n })),
+    el('label', { clase: 'campo' }, el('span', {}, 'Nombre del juego'), nombre),
+    selector.nodo,
     el('div', { clase: 'editor-notas' }, el('span'), el('span', {}, 'Nota (0–10)'), el('span', {}, 'Veces pasado'),
       ...PERSONAS.flatMap(p => [el('b', {}, p.nombre), numero(p.nota, 10, 0.01, 'Nota de ' + p.nombre, g[p.nota]), numero(p.pasado, 99, 1, 'Veces pasado por ' + p.nombre, g[p.pasado])])),
     el('label', { clase: 'campo' }, el('span', {}, 'Fecha'), el('input', { type: 'date', name: 'f', value: g.f })),
@@ -202,14 +258,17 @@ function editar(id) {
     enviar.disabled = false;
     if (fallo === null) $('editor').close(); else error.textContent = fallo;
   };
-  form.addEventListener('submit', ev => {
+  form.addEventListener('submit', async ev => {
     ev.preventDefault();
     const c = form.elements, v = { n: c.n.value.trim() };
     if (!v.n) { error.textContent = 'Escribe el nombre del juego.'; return; }
     for (const p of PERSONAS) v[p.nota] = Number(c[p.nota].value) || 0;
     for (const p of PERSONAS) v[p.pasado] = Number(c[p.pasado].value) || 0;
     v.f = c.f.value;
-    mandar(v);
+    if (enviar.disabled) return;
+    enviar.disabled = true;
+    Object.assign(v, await selector.campos(v.n));
+    if (form.isConnected && $('editor').open) mandar(v); else enviar.disabled = false;
   });
   let seguro = false;
   if (borrar) borrar.addEventListener('click', () => {
