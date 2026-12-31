@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { clasificar, desacuerdo, filtrar, media, normalizar, ordenar, resumenPersona } from '../js/ranking.js';
+import { ordenarSugerencias } from '../js/catalogo.js';
 import { portada, seParecen } from '../js/portadas.js';
 
 const leer = f => JSON.parse(readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
@@ -68,6 +69,13 @@ test('la carátula guardada con el juego manda', () => {
   assert.equal(portada({ id: 'z', n: 'X', p: '' }), null);
   assert.equal(portada({ id: 'z', n: 'X', p: 'javascript:1' }), null);
   assert.equal(portada({ id: 'z', n: 'X' }), undefined);
+});
+
+test('las sugerencias ponen delante lo que empieza igual y es más conocido', () => {
+  const s = (nombre, fama, ...alias) => ({ nombre, fama, nombres: [nombre, ...alias] });
+  const r = ordenarSugerencias([s('Bandas del Doom', 90), s('Doom', 2), s('Doom Eternal', 30), s('Doom', 60), s('Quake', 80)], 'doom');
+  assert.deepEqual(r.map(x => x.nombre + x.fama), ['Doom60', 'Doom Eternal30', 'Doom2', 'Bandas del Doom90']);
+  assert.equal(ordenarSugerencias([s('Grand Theft Auto V', 70, 'GTA 5')], 'gta').length, 1);
 });
 
 test('juegos.json y data/portadas.json están sanos', () => {

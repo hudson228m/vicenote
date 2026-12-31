@@ -1,6 +1,7 @@
 import { PERSONAS, MEDALLAS } from './config.js';
 import { almacen, cargar, guardar } from './datos.js';
-import { anio, clasificar, filtrar, ordenar, resumenPersona } from './ranking.js';
+import { anio, clasificar, filtrar, normalizar, ordenar, resumenPersona } from './ranking.js';
+import { sugerir } from './catalogo.js';
 import { buscarOpciones, cargarPortadas, portada, resolver } from './portadas.js';
 
 const $ = id => document.getElementById(id);
@@ -201,14 +202,14 @@ function selectorPortada(g, campoNombre) {
     caja.replaceChildren(...lista.map(o => opcion(o, el('img', { src: o.u, alt: '', referrerpolicy: 'no-referrer' }), o.t || 'Carátula actual')),
       lista.length ? opcion(null, el('span', {}, 'Sin carátula'), 'Sin carátula') : '');
   }
-  async function buscar() {
+  async function buscar(ficha) {
     const n = campoNombre.value.trim(), mio = ++turno;
     if (n.length < 2) { aviso.textContent = 'Escribe el nombre y se buscará sola.'; if (!actual) { elegida = null; pintar([]); } return; }
     aviso.textContent = 'Buscando…';
     let opciones = [], fallo = false;
-    try { opciones = await buscarOpciones(n); } catch { fallo = true; }
+    try { opciones = ficha ? await buscarOpciones(ficha.en, ficha.articulo) : await buscarOpciones(n); } catch { fallo = true; }
     if (mio !== turno) return;
-    if (!tocada && !actual) elegida = opciones.find(o => o.segura) || null;
+    if (!tocada && (ficha || !actual)) elegida = opciones.find(o => o.segura) || actual;
     // Tras cambiar el nombre, lo elegido a mano puede no estar entre las opciones nuevas.
     pintar(elegida && elegida !== actual ? [elegida, ...opciones] : opciones);
     aviso.textContent = fallo ? 'No se pudo buscar. Puedes guardar igualmente.'
@@ -222,6 +223,8 @@ function selectorPortada(g, campoNombre) {
   pintar([]);
   enCurso = buscar();
   return {
+    /** El juego se ha elegido de la lista de sugerencias: se sabe exactamente cuál es. */
+    usar(ficha) { clearTimeout(temporizador); tocada = false; enCurso = buscar(ficha); },
     nodo: el('fieldset', { clase: 'selector' }, el('legend', {}, 'Carátula'), caja, aviso),
     /** Campos que hay que guardar con el juego. Espera a la búsqueda, pero no más de cinco segundos. */
     async campos(nombre) {
@@ -233,17 +236,63 @@ function selectorPortada(g, campoNombre) {
   };
 }
 
+/** Desplegable de nombres bajo el campo. Solo orienta: se puede escribir cualquier otro nombre. */
+function campoConSugerencias(campo, id, alElegir) {
+  const lista = el('ul', { id: 'sugerencias', role: 'listbox', 'aria-label': 'Juegos', hidden: true });
+  const enLista = new Set(juegos.filter(g => g.id !== id).map(g => normalizar(g.n)));
+  let items = [], activo = -1, espera, control;
+  for (const [k, v] of Object.entries({ role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': 'sugerencias' })) campo.setAttribute(k, v);
+
+  const cerrar = () => { lista.hidden = true; activo = -1; campo.setAttribute('aria-expanded', 'false'); campo.removeAttribute('aria-activedescendant'); };
+  const parar = () => { clearTimeout(espera); control?.abort(); cerrar(); };
+  function marcar(i) {
+    activo = i;
+    [...lista.children].forEach((li, j) => li.setAttribute('aria-selected', String(j === i)));
+    if (i < 0) { campo.removeAttribute('aria-activedescendant'); return; }
+    campo.setAttribute('aria-activedescendant', 'sugerencia-' + i);
+    lista.children[i].scrollIntoView({ block: 'nearest' });
+  }
+  function elegir(i) { const s = items[i]; parar(); campo.value = s.nombre; alElegir(s); }
+  function pintar() {
+    lista.replaceChildren(...items.map((s, i) => el('li', { id: 'sugerencia-' + i, role: 'option', 'aria-selected': 'false', onclick: () => elegir(i) },
+      el('span', {}, s.nombre),
+      el('small', {}, [s.anio, s.nombres.some(n => enLista.has(normalizar(n))) && 'ya está en la lista'].filter(Boolean).join(', ')))));
+    lista.hidden = !items.length; activo = -1;
+    campo.setAttribute('aria-expanded', String(items.length > 0));
+    campo.removeAttribute('aria-activedescendant');
+  }
+  campo.addEventListener('input', () => {
+    clearTimeout(espera); control?.abort();
+    const mio = control = new AbortController();
+    espera = setTimeout(async () => {
+      try { items = await sugerir(campo.value, mio.signal); } catch { if (mio.signal.aborted) return; items = []; }
+      if (!mio.signal.aborted && document.activeElement === campo) pintar();
+    }, 220);
+  });
+  campo.addEventListener('keydown', e => {
+    if (lista.hidden) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); marcar((activo + 1) % items.length); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); marcar(activo <= 0 ? items.length - 1 : activo - 1); }
+    else if (e.key === 'Enter' && activo >= 0) { e.preventDefault(); elegir(activo); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); parar(); }
+  });
+  lista.addEventListener('mousedown', e => e.preventDefault()); // que el campo no pierda el foco al pulsar
+  campo.addEventListener('blur', parar);
+  return el('div', { clase: 'con-sugerencias' }, campo, lista);
+}
+
 function editar(id) {
   const g = id ? { ...datos[id], id } : {};
   const numero = (k, max, step, etiqueta, valor) => el('input', { type: 'number', name: k, min: 0, max, step, inputmode: step === 1 ? 'numeric' : 'decimal', placeholder: '–', 'aria-label': etiqueta, value: valor || undefined });
   const error = el('p', { clase: 'error', role: 'alert' });
   const enviar = el('button', { clase: 'boton boton-tinta' }, id ? 'Guardar cambios' : 'Añadir juego');
   const borrar = id && el('button', { type: 'button', clase: 'boton boton-peligro' }, 'Borrar');
-  const nombre = el('input', { name: 'n', required: true, autocomplete: 'off', placeholder: 'Ej.: Hollow Knight', value: g.n });
+  const nombre = el('input', { id: 'editor-nombre', name: 'n', required: true, autocomplete: 'off', placeholder: 'Ej.: Hollow Knight', value: g.n });
   const selector = selectorPortada(g, nombre);
+  const conLista = campoConSugerencias(nombre, id, selector.usar);
   const form = el('form', {},
     el('h2', { id: 'editor-titulo' }, id ? 'Editar juego' : 'Añadir juego'),
-    el('label', { clase: 'campo' }, el('span', {}, 'Nombre del juego'), nombre),
+    el('div', { clase: 'campo' }, el('label', { for: 'editor-nombre' }, 'Nombre del juego'), conLista),
     selector.nodo,
     el('div', { clase: 'editor-notas' }, el('span'), el('span', {}, 'Nota (0–10)'), el('span', {}, 'Veces pasado'),
       ...PERSONAS.flatMap(p => [el('b', {}, p.nombre), numero(p.nota, 10, 0.01, 'Nota de ' + p.nombre, g[p.nota]), numero(p.pasado, 99, 1, 'Veces pasado por ' + p.nombre, g[p.pasado])])),

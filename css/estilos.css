@@ -133,6 +133,12 @@ dialog::backdrop{background:#000b}
 .editor form{padding:24px;display:grid;gap:18px}
 .editor-notas{display:grid;grid-template-columns:44px 1fr 1fr;gap:8px;align-items:center}
 .editor-notas span{font-size:14px;color:var(--suave)}
+.con-sugerencias{position:relative}
+#sugerencias{position:absolute;z-index:2;inset:calc(100% + 4px) 0 auto;max-height:280px;overflow:auto;background:var(--papel);border:1px solid var(--texto);border-radius:4px;box-shadow:0 8px 24px #0005}
+#sugerencias li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:44px;padding:10px 12px;font-size:16px;font-weight:400;cursor:pointer}
+#sugerencias small{color:var(--suave);font-size:14px;text-align:right;flex:none;max-width:45%}
+#sugerencias li:hover,#sugerencias [aria-selected=true]{background:var(--amarillo);color:var(--tinta)}
+#sugerencias li:hover small,#sugerencias [aria-selected=true] small{color:inherit}
 .selector legend{font-size:14px;font-weight:600;margin-bottom:6px}
 .selector-opciones{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .selector-opciones label{position:relative;aspect-ratio:3/4;cursor:pointer}

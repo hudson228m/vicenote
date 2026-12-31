@@ -9,6 +9,7 @@ Los videojuegos de Jai, Jes y Jav: notas, veces que los ha terminado cada uno y 
 - Busca sin distinguir tildes ni apóstrofos. Filtra por medalla, década o juegos sin nota.
 - Ordena por media, por la nota de cada persona o por mayor desacuerdo.
 - Cada juego tiene su enlace (`#juego=ID`) para compartirlo.
+- Sugiere juegos mientras se escribe el nombre, consultando Wikidata en directo. Se puede escribir cualquier otro.
 - Al añadir un juego busca su carátula en Wikipedia y la guarda con él. Si no acierta, se elige otra ahí mismo.
 - Añade, edita y borra juegos desde la web con el token del grupo.
 
@@ -22,6 +23,7 @@ Los videojuegos de Jai, Jes y Jav: notas, veces que los ha terminado cada uno y 
 | `js/ranking.js` | Medias, puestos, filtros y orden. |
 | `js/datos.js` | Lectura y guardado con la API de GitHub. |
 | `js/portadas.js` | Carátulas y búsqueda en Wikipedia de los juegos nuevos. |
+| `js/catalogo.js` | Sugerencias de nombres desde Wikidata. |
 | `js/app.js` | Interfaz. |
 
 En `juegos.json`, `n` es el nombre, `a`/`b`/`c` las notas de Jai, Jes y Jav (0 = sin nota), `x`/`y`/`z` las veces que lo ha pasado cada uno y `f` la fecha. Los juegos con carátula elegida en el editor llevan además `p` (imagen; vacío = sin carátula) y `w` (artículo de Wikipedia).

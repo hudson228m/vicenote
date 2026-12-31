@@ -35,21 +35,35 @@ export function seParecen(nombre, titulo) {
   return a.length > 0 && numeros(a) === numeros(b) && a.filter(p => b.includes(p)).length / a.length >= 0.7;
 }
 
-/** Hasta cuatro carátulas posibles. `segura` marca las que coinciden con el nombre, que van primero. */
-export async function buscarOpciones(nombre) {
-  const p = new URLSearchParams({
-    action: 'query', format: 'json', origin: '*', generator: 'search', gsrlimit: '10', prop: 'pageimages|description',
-    piprop: 'thumbnail', pithumbsize: '500', pilicense: 'any', pilimit: '10', gsrsearch: nombre + ' video game',
-  });
-  const r = await fetch('https://en.wikipedia.org/w/api.php?' + p);
+const WIKI = 'https://en.wikipedia.org/w/api.php?';
+const PEDIR = {
+  action: 'query', format: 'json', origin: '*', redirects: '1', prop: 'pageimages|description',
+  piprop: 'thumbnail', pithumbsize: '500', pilicense: 'any', pilimit: '10',
+};
+async function consultar(extra) {
+  const r = await fetch(WIKI + new URLSearchParams({ ...PEDIR, ...extra }));
   if (!r.ok) throw new Error('Wikipedia respondió ' + r.status);
-  const exacta = x => palabras(x.t).join() === palabras(nombre).join();
-  return Object.values((await r.json()).query?.pages || {})
-    .sort((x, y) => x.index - y.index)
-    .filter(x => x.thumbnail && /game|shooter/i.test(x.description || '') && !/series|franchise|award|character|music|soundtrack|genre|company|developer|publisher|element|ceremon/i.test(x.description))
-    .map(x => ({ t: x.title, u: x.thumbnail.source.split('?')[0], segura: seParecen(nombre, x.title) }))
-    .sort((x, y) => exacta(y) - exacta(x) || y.segura - x.segura)
-    .slice(0, 4);
+  return Object.values((await r.json()).query?.pages || {}).filter(x => x.thumbnail).sort((x, y) => x.index - y.index);
+}
+const NO_ES_JUEGO = /series|franchise|award|character|music|soundtrack|genre|company|developer|publisher|element|ceremon/i;
+
+/**
+ * Hasta cuatro carátulas posibles. `segura` marca las que coinciden con el nombre, que van primero.
+ * Con `articulo` (el juego se eligió de la lista) manda la carátula de ese artículo exacto.
+ */
+export async function buscarOpciones(nombre, articulo) {
+  const [exactas, halladas] = await Promise.all([
+    articulo ? consultar({ titles: articulo }) : [],
+    consultar({ generator: 'search', gsrlimit: '10', gsrsearch: nombre + ' video game' }),
+  ]);
+  const opcion = (x, segura) => ({ t: x.title, u: x.thumbnail.source.split('?')[0], segura });
+  const igual = x => palabras(x.t).join() === palabras(nombre).join();
+  const otras = halladas
+    .filter(x => /game|shooter/i.test(x.description || '') && !NO_ES_JUEGO.test(x.description))
+    .map(x => opcion(x, !articulo && seParecen(nombre, x.title)))
+    .sort((x, y) => igual(y) - igual(x) || y.segura - x.segura);
+  return [...exactas.map(x => opcion(x, true)), ...otras]
+    .filter((o, i, l) => l.findIndex(x => x.u === o.u) === i).slice(0, 4);
 }
 
 const buscar = async g => (await buscarOpciones(g.n)).find(o => o.segura) || null;
