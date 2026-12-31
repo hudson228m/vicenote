@@ -111,3 +111,22 @@ $('vw').onclick=()=>{V=!V;$('vw').textContent=V?'Ver notas':'Ver pasados';$('hm'
 $('q').oninput=$('o').onchange=draw;$('add').onclick=()=>edit(null,{});draw();
 load();
 </script>
+<aside id="cv" hidden aria-live="polite"><button id="cx" type="button" aria-label="Cerrar portada">✕</button><h2 id="ct"></h2><img id="ci" alt="" hidden><p id="cm"></p></aside>
+<style>#tb td:nth-child(2){cursor:pointer}#tb td:nth-child(2):hover{color:var(--ac);text-decoration:underline}
+#cv{position:fixed;right:12px;top:12px;width:280px;max-height:calc(100% - 24px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 12px 32px #0006;z-index:5}#cv[hidden]{display:none}#cv h2{font-size:18px;margin:8px 0 12px}#ci{width:100%;border-radius:8px}#cx{float:right;padding:4px 10px}
+@media(max-width:700px){#cv{top:auto;bottom:12px;left:12px;right:12px;width:auto;max-height:65%}#ci{width:60%;display:block;margin:auto}#ci[hidden]{display:none}}</style>
+<script>
+(()=>{const $=i=>document.getElementById(i);let turn=0;
+$('cx').onclick=()=>{turn++;$('cv').hidden=true};
+$('tb').addEventListener('click',async e=>{
+ const td=e.target.closest('td');if(!td||td.cellIndex!==1)return;
+ const name=td.textContent,n=++turn,img=$('ci');
+ $('cv').hidden=false;$('ct').textContent=name;img.hidden=true;$('cm').textContent='Buscando portada…';
+ try{
+  const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=500&pilicense=any&gsrsearch='+encodeURIComponent(name+' video game'));
+  const p=Object.values((await r.json()).query?.pages||{})[0];if(n!==turn)return;
+  if(!p?.thumbnail){$('cm').textContent='No se ha encontrado la portada.';return}
+  img.src=p.thumbnail.source;img.alt='Portada de '+name;img.hidden=false;$('cm').textContent='Fuente: Wikipedia, '+p.title;
+ }catch(err){if(n===turn)$('cm').textContent='No se pudo cargar la portada. Revisa la conexión.'}
+});})();
+</script>
