@@ -1,0 +1,10 @@
+{
+  "name": "vicenote",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "portadas": "node scripts/portadas.mjs",
+    "start": "python3 -m http.server 8000"
+  }
+}
